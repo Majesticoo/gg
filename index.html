@@ -115,6 +115,7 @@ button {
   opacity: 0.8;
 }
 </style>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 </head>
 
 <body>
@@ -132,7 +133,16 @@ button {
 
 <div class="yes-screen" id="yesScreen">
   <h2>I KNEW YOU LOVE ME 💘</h2>
-  <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" alt="Jupming Hearts">
+  
+  <lottie-player
+    id="loveLottie"
+    src="https://assets10.lottiefiles.com/packages/lf20_xldzoarh.json"
+    background="transparent"
+    speed="1"
+    style="width: 260px; height: 260px;"
+    loop
+    autoplay>
+  </lottie-player>
 </div>
 
 <audio id="song">
@@ -203,4 +213,5 @@ yesBtn.addEventListener('click', () => {
 
 </body>
 </html>
+
 
