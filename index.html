@@ -120,7 +120,7 @@ button {
 <body>
 
 <div class="container">
-  <h1>SULTANA,<br>WILL YOU BE MY VALENTINE?</h1>
+  <h1>DEAR SULTANA,<br>WILL YOU BE MY VALENTINE?</h1>
 
   <div class="buttons">
     <button id="yesBtn">YES 💖</button>
@@ -132,8 +132,16 @@ button {
 
 <div class="yes-screen" id="yesScreen">
   <h2>I KNEW YOU LOVE ME 💘</h2>
-  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Teddy Hug">
-
+  
+  <lottie-player
+    id="loveLottie"
+    src="https://assets10.lottiefiles.com/packages/lf20_xldzoarh.json"
+    background="transparent"
+    speed="1"
+    style="width: 260px; height: 260px;"
+    loop
+    autoplay>
+  </lottie-player>
 </div>
 
 <audio id="song">
@@ -204,5 +212,6 @@ yesBtn.addEventListener('click', () => {
 
 </body>
 </html>
+
 
 
