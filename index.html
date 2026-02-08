@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+.container {
+  text-align: center;
+  color: white;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 26px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: #fff;
+  color: #ff4d6d;
+  font-weight: 700;
+  transform: scale(1);
+}
+
+#noBtn {
+  background: #222;
+  color: #fff;
+  transform: scale(1);
+}
+
+#message {
+  margin-top: 25px;
+  font-size: 14px;
+  font-style: italic;
+  min-height: 40px;
+}
+
+/* YES screen */
+.yes-screen {
+  position: fixed;
+  inset: 0;
+  background: #ff2f6e;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 10;
+}
+
+.yes-screen h2 {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.yes-screen img {
+  width: 220px;
+}
+
+/* Graffiti hearts */
+.graffiti {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>SULTANA,<br>WILL YOU BE MY VALENTINE?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😒</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<div class="yes-screen" id="yesScreen">
+  <h2>I KNEW YOU LOVE ME 💘</h2>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Teddy Dancing">
+</div>
+
+<audio id="song">
+  <source src="hona-tha-pyar.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '💖';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 300);
+
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const message = document.getElementById('message');
+const yesScreen = document.getElementById('yesScreen');
+const song = document.getElementById('song');
+
+let noScale = 1;
+let yesScale = 1;
+
+const messages = [
+  "How about your favourite ice cream after a museum date? 🍦",
+  "Atif Aslam songs in wired earphones, sitting in a park 🎧",
+  "Evening walks, shared silence, soft smiles 🌆",
+  "Just say yes, life feels lighter that way 💕",
+  "You + Me + Time = Perfect 🫶"
+];
+
+let msgIndex = 0;
+
+noBtn.addEventListener('click', () => {
+  noScale -= 0.15;
+  yesScale += 0.15;
+
+  noBtn.style.transform = `scale(${noScale})`;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  message.innerText = messages[msgIndex % messages.length];
+  msgIndex++;
+
+  if (noScale < 0.4) {
+    noBtn.style.display = 'none';
+  }
+});
+
+yesBtn.addEventListener('click', () => {
+  yesScreen.style.display = 'flex';
+  song.play();
+
+  // graffiti hearts
+  for (let i = 0; i < 30; i++) {
+    const g = document.createElement('div');
+    g.className = 'graffiti';
+    g.innerText = '💖';
+    g.style.left = Math.random() * 100 + 'vw';
+    g.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(g);
+  }
+});
+</script>
+
+</body>
+</html>
